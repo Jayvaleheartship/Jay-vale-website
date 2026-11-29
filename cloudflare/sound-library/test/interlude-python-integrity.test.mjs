@@ -12,10 +12,11 @@ const modules=[
  'run_full_pipeline.py','mix_approved.py','fullband_stereo_audit.py',
  'human_vocal_research.py','human_voice_reference_match.py','download_meta_cc0.py',
  'performance_contrast.py','mix_performance_preview.py',
- 'build_listening_test.py','test_interlude_performance.py'
+ 'build_listening_test.py','test_interlude_performance.py',
+ 'build_performance_cues.py'
 ];
 
-test('Interlude automation has all sixteen production modules and a reproducible source manifest',()=>{
+test('Interlude automation has all seventeen production modules and a reproducible source manifest',()=>{
   for(const name of modules)assert.ok(existsSync(resolve(root,name)),name);
   const vocal=JSON.parse(readFileSync(resolve(root,'vocal_reference_sources.json'),'utf8'));
   assert.ok(vocal.sources.length>=5);
@@ -49,7 +50,7 @@ test('all Interlude Python pipeline modules parse correctly',t=>{
   const r=spawnSync('python3',['-c',script,root,...modules],
     {encoding:'utf8',timeout:15000});
   assert.equal(r.status,0,(r.stderr||r.stdout||'').slice(0,800));
-  assert.match(r.stdout,/parsed 16 Interlude pipeline modules/);
+  assert.match(r.stdout,/parsed 17 Interlude pipeline modules/);
 });
 
 test('pipeline safeguards block silent source re-use, license bypass, unverifiable masters and paid scans',()=>{
