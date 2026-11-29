@@ -10,10 +10,10 @@ const modules=[
  'analyze_interlude.py','interlude_workflow.py','vocal_microanalysis.py',
  'reconstruct_recorded.py','acrcloud_batch.py','finalize_master.py',
  'run_full_pipeline.py','mix_approved.py','fullband_stereo_audit.py',
- 'human_vocal_research.py','download_meta_cc0.py'
+ 'human_vocal_research.py','human_voice_reference_match.py','download_meta_cc0.py'
 ];
 
-test('Interlude automation has all eleven production modules and a reproducible source manifest',()=>{
+test('Interlude automation has all twelve production modules and a reproducible source manifest',()=>{
   for(const name of modules)assert.ok(existsSync(resolve(root,name)),name);
   const vocal=JSON.parse(readFileSync(resolve(root,'vocal_reference_sources.json'),'utf8'));
   assert.ok(vocal.sources.length>=5);
@@ -47,7 +47,7 @@ test('all Interlude Python pipeline modules parse correctly',t=>{
   const r=spawnSync('python3',['-c',script,root,...modules],
     {encoding:'utf8',timeout:15000});
   assert.equal(r.status,0,(r.stderr||r.stdout||'').slice(0,800));
-  assert.match(r.stdout,/parsed 11 Interlude pipeline modules/);
+  assert.match(r.stdout,/parsed 12 Interlude pipeline modules/);
 });
 
 test('pipeline safeguards block silent source re-use, license bypass, unverifiable masters and paid scans',()=>{
@@ -55,6 +55,11 @@ test('pipeline safeguards block silent source re-use, license bypass, unverifiab
   const master=readFileSync(resolve(root,'finalize_master.py'),'utf8');
   const detection=readFileSync(resolve(root,'acrcloud_batch.py'),'utf8');
   const orchestration=readFileSync(resolve(root,'run_full_pipeline.py'),'utf8');
+  const tonematch=readFileSync(resolve(root,'human_voice_reference_match.py'),'utf8');
+  assert.match(tonematch,/SAFE_CHANGE_DB=0\.6/);
+  assert.match(tonematch,/stereo_balance_edited':False/);
+  assert.match(tonematch,/AI-assisted vocal remains AI-assisted/);
+  assert.match(orchestration,/--tone-preview/);
   assert.match(recon,/source_hashes/);
   assert.match(recon,/source_kind/);
   assert.match(recon,/rights_verified/);
