@@ -1,6 +1,6 @@
 {
   "schema": "jay-vale-voice-reference-sources-v1",
-  "compiled_date": "2026-11-27",
+  "compiled_date": "2026-11-29",
   "policy": "Only lawfully licensed vocal recordings with documented provenance; no uncontrolled extraction from commercial music or videos; no use to mislabel AI vocals as human performances.",
   "sources": [
     {
@@ -11,9 +11,12 @@
       "approx_hours": 10.1,
       "singers": 20,
       "description": "Monophonic recorded singers, vowels, scales, standard and extended singing techniques",
-      "license": "VERIFY_RECORD_AND_REUSAGE_TERMS",
-      "status": "candidate_not_downloaded_license_not_finally_verified",
-      "suitability": "Strong scientific reference for singing gestures and controlled vowels, but the corpus is mostly mono"
+      "license": "CC BY 4.0",
+      "status": "license_verified_no_audio_downloaded",
+      "suitability": "Strong scientific reference for singing gestures and controlled vowels, but the corpus is mostly mono",
+      "attribution": "Wilkins, J., Seetharaman, P., Wahl, A., & Pardo, B. (2018). VocalSet: A Singing Voice Dataset. ISMIR 2018.",
+      "license_evidence": "https://zenodo.org/records/1442513",
+      "redistribution": "Requires attribution and indication of changes under CC BY 4.0"
     },
     {
       "name": "Vocadito",
