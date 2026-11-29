@@ -2,6 +2,18 @@
 
 Updated 27 November 2026 after AI Detection Lab read-only provider integration, security checks, and branch CI; earlier first-trial verification records are preserved below. For **every to-do task**: complete the work, verify the outcome, update this saved checklist immediately, display the revised task list, and let the user choose the next item. Never mark a task complete from code commits alone.
 
+## Interlude gentle human-reference vocal processing pilot — 29 November 2026
+
+- [x] Reopened the original Interlude 12-stem ZIP, the original lead/backing files, and the two user-supplied voice control WAVs in the private workspace. Did not edit or overwrite any source.
+- [x] Researched licensed singing sources. VocalSet official licensing verified as CC BY 4.0, with attribution required; dataset audio is **not yet acquired** in this environment. Raw commercial videos/music were not scraped.
+- [x] Implemented `python/human_voice_reference_match.py` to learn **normalized multiband acoustic reference statistics** and generate optional conservative 25-second WAV A/B examples. This is a bounded, transparent equalization trial, **not** a human re-recording, AI-detector evasion or proof of origin.
+- [x] Ran real Interlude 48 kHz 24-bit stereo examples: lead reference interval **98–123 seconds**, backing **163–188 seconds**, preserving length and channels. Each frequency-band change was capped to **±0.6 dB**; pitch, note timing and stereo were not intentionally altered. Original stems remain unchanged.
+- [x] Compared waveform similarity against the real Interlude source segments: **0.999442 lead**, **0.999929 backing**; loudness proxy delta under 0.02 dB. Correlation here measures waveform preservation, **not** human quality or ACRCloud accuracy.
+- [x] Three offline real-Interlude acceptance tests passed (playable files, exact lengths/channels/24-bit, clipping, changed-but-highly-correlated waveform, negligible loudness and stereo preservation). Created private archive `Interlude_Vocal_Human_Reference_Prototype_2026-11-29.zip` SHA-256 `55234707e59b4d828b4a0b1668b505041ed236d5c4682ee5c83e43fb009ae3e1`, saved in Library Interlude project.
+- [x] Wired optional `--tone-preview` into `python/run_full_pipeline.py` when user-supplied `--voice-reference` files are supplied; no source replacement or verified-human status is inferred.
+- [ ] Genuine VocalSet singing clips and licensing attribution ledger must be acquired and source hashes verified before actual singing-style reference calibration. This test used user-supplied speech controls of unverified capture provenance.
+- [ ] Perceptual blind listening, phrase-matched actual human singing takes, verified human vocal performance and live ACRCloud scans still pending. Original singer identity and real recording provenance cannot be generated from spectral data alone. **No sound-unmodified AI-to-human conversion has been achieved.**
+
 ## Interlude human-vocal reference study — 27 November 2026
 
 - [x] Conducted license-aware dataset review for VocalSet (controlled professional singing, license requires exact record verification), Vocadito (40 solo vocals, publication describes CC BY 4.0), LibriTTS (CC BY 4.0 speech), LJ Speech (public-domain speech); held Smule DAMP pending its special research agreement and excluded commercial use of noncommercial-licensed GTSinger.
