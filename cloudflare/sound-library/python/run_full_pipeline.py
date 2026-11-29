@@ -12,6 +12,7 @@ from interlude_workflow import init_project
 from analyze_interlude import main as analyze_zip,sh256
 from vocal_microanalysis import analyze_pair
 from human_vocal_research import run as research_human_vocal_references
+from human_voice_reference_match import run as gentle_tonal_preview
 from fullband_stereo_audit import run as fullband_audit
 from reconstruct_recorded import run as reconstruct
 from mix_approved import mix_only_approved
@@ -77,6 +78,18 @@ def run(args):
   research_human_vocal_references(comparisons,
       [('external_reference_'+str(i),p) for i,p in enumerate(args.voice_reference or [])],
       voice_dir/'human_reference_research')
+  # Optional reference-conditioned audition. This modifies only trial excerpts,
+  # never the original stems or any verified human-recording status.
+  if args.tone_preview and args.voice_reference:
+   for label,source in comparisons:
+    preview=gentle_tonal_preview(source,args.voice_reference,
+        voice_dir/'gentle_tone_previews'/label,label=label,
+        preview_seconds=25,reference_provenance='USER_SUPPLIED_UNVERIFIED')
+    summary.setdefault('vocal_audition_previews',{})[label]={
+        'source_preserved':True,
+        'human_recording_converted':False,
+        'report':str(voice_dir/'gentle_tone_previews'/label/(label+'_reference_comparison.json')),
+        'waveform_correlation':preview['objective_comparison']['waveform_correlation']}
   if args.human_lead and args.human_backing:
    phase_block(summary,9,'Real vocal files analyzed but recording provenance, phrase/phoneme alignment and listener acceptance still require verification')
   else:phase_block(summary,9,'No new genuine lead/backing vocal performances supplied; reference analysis completed')
@@ -172,7 +185,8 @@ if __name__=='__main__':
  p.add_argument('--approved-events',help='All-ten-instrument independent-sample event map.json')
  p.add_argument('--human-lead',help='Actual recorded human lead WAV')
  p.add_argument('--human-backing',help='Actual recorded human backing WAV')
- p.add_argument('--voice-reference',action='append',default=[],help='Optional authorized human singing/speech WAV for reference only; provenance must be verified separately')
+ p.add_argument('--voice-reference',action='append',default=[],help='Optional licensed or consented reference voice audio/video; provenance must be verified separately')
+ p.add_argument('--tone-preview',action='store_true',help='Create 25-second non-release tonal A/B previews based on supplied references; never claims a human rerecording')
  p.add_argument('--fetch-existing-acrcloud',action='store_true',help='Read previous scans using private API env vars; no new scan charges')
  p.add_argument('--mix-approvals',help='All 12 genuine recorded/approved stem files plus provider scores')
  p.add_argument('--scan-final-acrcloud',action='store_true',help='Submits one verified finished mix only if billing setting is explicitly enabled')
